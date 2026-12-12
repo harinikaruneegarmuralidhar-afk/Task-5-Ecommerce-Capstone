@@ -25,6 +25,23 @@
        
     <section id="products">
         <h2>Our Products</h2>
+        
+<div class="filter-section">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search products..."
+        aria-label="Search products"
+    >
+
+    <select id="categoryFilter" aria-label="Filter by category">
+        <option value="All">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Accessories">Accessories</option>
+    </select>
+</div>
+
         <div id="productList" class="product-grid"></div>
     </section>
 
