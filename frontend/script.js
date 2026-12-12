@@ -62,3 +62,32 @@ function addToCart(productId) {
 }
 
 displayProducts(products);
+
+// Search and category filter
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+
+function filterProducts() {
+    const searchText = searchInput.value.toLowerCase();
+    const selectedCategory = categoryFilter.value;
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch = product.name
+            .toLowerCase()
+            .includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    displayProducts(filteredProducts);
+}
+
+// Search event
+searchInput.addEventListener("input", filterProducts);
+
+// Category filter event
+categoryFilter.addEventListener("change", filterProducts);
