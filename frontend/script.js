@@ -53,13 +53,69 @@ function displayProducts(items) {
     });
 }
 
-function addToCart(productId) {
-    const product = products.find(item => item.id === productId);
 
-    if (product) {
-        alert(`${product.name} added to cart!`);
+let cart = [];
+
+function addToCart(productId) {
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            id: productId,
+            quantity: 1
+        });
     }
+
+    renderCart();
 }
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    renderCart();
+}
+
+function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+
+        if (!product) return;
+
+        const subtotal = product.price * item.quantity;
+        total += subtotal;
+
+        const cartItem = document.createElement("div");
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>Price: ₹${product.price}</p>
+            <p>Quantity: ${item.quantity}</p>
+            <p>Subtotal: ₹${subtotal}</p>
+            <button type="button" onclick="removeFromCart(${product.id})">
+                Remove
+            </button>
+        `;
+
+        cartItems.appendChild(cartItem);
+    });
+
+    cartTotal.textContent = total;
+}
+
+renderCart();
+
 
 displayProducts(products);
 
