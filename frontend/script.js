@@ -1,4 +1,4 @@
-console.log("ShopEase JavaScript Loaded");
+
 const productGrid = document.getElementById("productGrid");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
@@ -8,6 +8,11 @@ let cart = [];
 async function loadProducts() {
     try {
         const response = await fetch("/api/products");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch products");
+        }
+
         const products = await response.json();
 
         productGrid.innerHTML = "";
@@ -20,11 +25,10 @@ async function loadProducts() {
                 <h3>${product.name}</h3>
                 <p>Category: ${product.category}</p>
                 <p>Price: ₹${product.price}</p>
-                <button>Add to Cart</button>
+                <button type="button">Add to Cart</button>
             `;
 
             card.querySelector("button").addEventListener("click", () => {
-                console.log("Button event attached:", product.name);
                 addToCart(product);
             });
 
@@ -32,21 +36,51 @@ async function loadProducts() {
         });
 
     } catch (error) {
+        console.error("Product loading error:", error);
         productGrid.innerHTML = "<p>Unable to load products.</p>";
-        console.error(error);
     }
 }
 
 function addToCart(product) {
-    console.log("Add to Cart clicked:", product.name);
     const existingItem = cart.find(item => item.id === product.id);
 
     if (existingItem) {
-        existingItem.quantity++;
+        existingItem.quantity += 1;
     } else {
-        cart.push({ ...product, quantity: 1 });
+        cart.push({
+            ...product,
+            quantity: 1
+        });
     }
 
+    displayCart();
+}
+
+function increaseQuantity(id) {
+    const item = cart.find(product => product.id === id);
+
+    if (item) {
+        item.quantity += 1;
+        displayCart();
+    }
+}
+
+function decreaseQuantity(id) {
+    const item = cart.find(product => product.id === id);
+
+    if (item) {
+        item.quantity -= 1;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(product => product.id !== id);
+        }
+
+        displayCart();
+    }
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
     displayCart();
 }
 
@@ -55,22 +89,38 @@ function displayCart() {
 
     if (cart.length === 0) {
         cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        cartTotal.textContent = "Total: ₹0";
+        return;
     }
 
     let total = 0;
 
     cart.forEach(item => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
+        total += item.price * item.quantity;
 
         const div = document.createElement("div");
+        div.className = "cart-item";
 
         div.innerHTML = `
-            <p>
-                ${item.name} - ₹${item.price}
-                × ${item.quantity}
-            </p>
+            <h3>${item.name}</h3>
+            <p>Price: ₹${item.price}</p>
+            <p>Quantity: ${item.quantity}</p>
+            <button type="button" class="increase">+</button>
+            <button type="button" class="decrease">-</button>
+            <button type="button" class="remove">Remove</button>
         `;
+
+        div.querySelector(".increase").addEventListener("click", () => {
+            increaseQuantity(item.id);
+        });
+
+        div.querySelector(".decrease").addEventListener("click", () => {
+            decreaseQuantity(item.id);
+        });
+
+        div.querySelector(".remove").addEventListener("click", () => {
+            removeFromCart(item.id);
+        });
 
         cartItems.appendChild(div);
     });
@@ -78,4 +128,5 @@ function displayCart() {
     cartTotal.textContent = `Total: ₹${total}`;
 }
 
+displayCart();
 loadProducts();
