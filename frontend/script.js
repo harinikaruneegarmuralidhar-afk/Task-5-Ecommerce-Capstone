@@ -1,3 +1,4 @@
+console.log("ShopEase JavaScript Loaded");
 const productGrid = document.getElementById("productGrid");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
