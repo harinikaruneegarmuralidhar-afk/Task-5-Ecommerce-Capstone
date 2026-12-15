@@ -24,6 +24,7 @@ async function loadProducts() {
             `;
 
             card.querySelector("button").addEventListener("click", () => {
+                console.log("Button event attached:", product.name);
                 addToCart(product);
             });
 
