@@ -1,4 +1,8 @@
 const productGrid = document.getElementById("productGrid");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+
+let cart = [];
 
 async function loadProducts() {
     try {
@@ -18,12 +22,57 @@ async function loadProducts() {
                 <button>Add to Cart</button>
             `;
 
+            card.querySelector("button").addEventListener("click", () => {
+                addToCart(product);
+            });
+
             productGrid.appendChild(card);
         });
+
     } catch (error) {
         productGrid.innerHTML = "<p>Unable to load products.</p>";
-        console.error("Error loading products:", error);
+        console.error(error);
     }
+}
+
+function addToCart(product) {
+    const existingItem = cart.find(item => item.id === product.id);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    displayCart();
+}
+
+function displayCart() {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement("div");
+
+        div.innerHTML = `
+            <p>
+                ${item.name} - ₹${item.price}
+                × ${item.quantity}
+            </p>
+        `;
+
+        cartItems.appendChild(div);
+    });
+
+    cartTotal.textContent = `Total: ₹${total}`;
 }
 
 loadProducts();
