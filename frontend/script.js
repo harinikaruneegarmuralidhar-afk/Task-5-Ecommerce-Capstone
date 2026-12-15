@@ -37,6 +37,7 @@ async function loadProducts() {
 }
 
 function addToCart(product) {
+    console.log("Add to Cart clicked:", product.name);
     const existingItem = cart.find(item => item.id === product.id);
 
     if (existingItem) {
