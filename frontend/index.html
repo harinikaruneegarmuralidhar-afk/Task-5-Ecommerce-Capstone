@@ -1,12 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=frontend/index.html">
-    <title>ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopEase - Your simple online shopping store">
+    <title>ShopEase - E-Commerce Store</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <p>Opening ShopEase...</p>
-    <a href="frontend/index.html">Click here if not redirected</a>
+
+    <header>
+        <h1>ShopEase</h1>
+        <p>Your Simple Online Shopping Store</p>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to ShopEase!</h2>
+        <p>Discover products and enjoy a simple shopping experience.</p>
+    </section>
+
+    <main>
+        <section class="products-section">
+            <h2>Our Products</h2>
+
+            <div id="productGrid" class="product-grid">
+                <p>Loading products...</p>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <h2>Shopping Cart</h2>
+
+            <div id="cartItems">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <h3 id="cartTotal">Total: ₹0</h3>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
