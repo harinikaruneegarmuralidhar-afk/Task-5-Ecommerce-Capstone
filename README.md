@@ -99,15 +99,11 @@ Open the application through the server's available browser port.
 | GET | `/api/products/:id` | Get a product |
 | PUT | `/api/products/:id` | Update a product |
 | DELETE | `/api/products/:id` | Delete a product |
-
 ## Live Demo
-
-The ShopEase application is deployed and available online.
 
 **Live Website:** https://shopease-mraq.onrender.com/
 
 **GitHub Repository:** https://github.com/harinikaruneegarmuralidhar-afk/Task-5-Ecommerce-Capstone
-
 
 ## Author
 
