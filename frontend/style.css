@@ -1,8 +1,4 @@
 
-/* ==============================
-   ShopEase - Complete Styling
-============================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -11,116 +7,100 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f5f6fa;
-    color: #333;
-    line-height: 1.6;
+    background: #f4f6f9;
+    color: #222;
 }
 
-/* Header */
-
 header {
-    background: #222;
+    background: #172554;
     color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 30px 15px;
 }
 
 header h1 {
-    font-size: 32px;
-    margin-bottom: 5px;
+    font-size: 36px;
+    margin-bottom: 8px;
 }
 
-header p {
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
     font-size: 15px;
 }
 
-/* Hero Section */
-
-.hero {
-    text-align: center;
-    padding: 60px 20px;
-    background: #e8f0fe;
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 4px;
+    font-size: 14px;
 }
 
-.hero h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
+button:hover {
+    background: #1d4ed8;
 }
 
-.hero p {
-    font-size: 16px;
+.delete-btn {
+    background: #dc2626;
 }
 
-/* Products Section */
-
-.products-section {
-    padding: 40px 7%;
-}
-
-.products-section h2 {
-    text-align: center;
-    margin-bottom: 30px;
+.delete-btn:hover {
+    background: #b91c1c;
 }
 
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+    gap: 20px;
 }
 
 .product-card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
 }
 
-.product-card:hover {
-    transform: translateY(-5px);
+.product-card h3,
+.cart-item h3 {
+    margin-bottom: 12px;
 }
 
-.product-card h3 {
-    margin: 12px 0;
-    font-size: 19px;
-}
-
-.product-card p {
+.product-card p,
+.cart-item p {
     margin-bottom: 10px;
-}
-
-/* Buttons */
-
-button {
-    background: #222;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    margin: 5px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.2s ease;
-}
-
-button:hover {
-    background: #555;
-}
-
-/* Shopping Cart */
-
-.cart-section {
-    background: white;
-    margin: 20px 7%;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-}
-
-.cart-section h2 {
-    text-align: center;
-    margin-bottom: 25px;
 }
 
 .cart-item {
@@ -128,55 +108,29 @@ button:hover {
     padding: 15px 0;
 }
 
-.cart-item h3 {
-    margin-bottom: 8px;
-}
-
-.cart-item p {
-    margin-bottom: 5px;
-}
-
 #cartTotal {
-    text-align: right;
     margin-top: 20px;
-    font-size: 22px;
+    color: #15803d;
 }
 
-/* Footer */
+#formMessage {
+    margin-top: 12px;
+    color: #15803d;
+}
 
 footer {
-    background: #222;
+    background: #172554;
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 30px;
 }
 
-/* Responsive Design */
-
 @media (max-width: 600px) {
-    header h1 {
-        font-size: 27px;
+    form {
+        flex-direction: column;
     }
 
-    .hero {
-        padding: 40px 15px;
-    }
-
-    .hero h2 {
-        font-size: 24px;
-    }
-
-    .products-section {
-        padding: 30px 5%;
-    }
-
-    .cart-section {
-        margin: 15px 5%;
-        padding: 20px;
-    }
-
-    #cartTotal {
-        font-size: 19px;
+    input {
+        width: 100%;
     }
 }
