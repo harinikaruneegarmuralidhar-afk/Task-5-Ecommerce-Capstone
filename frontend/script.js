@@ -18,6 +18,9 @@ async function loadProducts() {
         productGrid.innerHTML = "";
 
         products.forEach(product => {
+            // MongoDB uses _id; fallback to id if available
+            const productId = String(product._id || product.id);
+
             const card = document.createElement("div");
             card.className = "product-card";
 
@@ -29,7 +32,10 @@ async function loadProducts() {
             `;
 
             card.querySelector("button").addEventListener("click", () => {
-                addToCart(product);
+                addToCart({
+                    ...product,
+                    id: productId
+                });
             });
 
             productGrid.appendChild(card);
@@ -60,7 +66,7 @@ function increaseQuantity(id) {
     const item = cart.find(product => product.id === id);
 
     if (item) {
-        item.quantity += 1;
+        item.quantity++;
         displayCart();
     }
 }
@@ -69,7 +75,7 @@ function decreaseQuantity(id) {
     const item = cart.find(product => product.id === id);
 
     if (item) {
-        item.quantity -= 1;
+        item.quantity--;
 
         if (item.quantity <= 0) {
             cart = cart.filter(product => product.id !== id);
@@ -96,7 +102,7 @@ function displayCart() {
     let total = 0;
 
     cart.forEach(item => {
-        total += item.price * item.quantity;
+        total += Number(item.price) * item.quantity;
 
         const div = document.createElement("div");
         div.className = "cart-item";
