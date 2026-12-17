@@ -29,10 +29,6 @@ mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
         console.log("MongoDB Connected Successfully!");
 
-        app.listen(PORT, () => {
-            console.log(`ShopEase server running on port ${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.error("MongoDB Connection Error:", error.message);
-    });
+app.listen(PORT, () => {
+    console.log(`ShopEase server running on port ${PORT}`);
+});
